@@ -8,7 +8,9 @@ import assert from 'node:assert/strict';
 const puppeteer = createRequire(process.cwd() + '/')('puppeteer-core');
 const [url = 'http://127.0.0.1:8000/'] = process.argv.slice(2);
 const TICKS = 600;
-const browser = await puppeteer.launch({ executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe', headless: false });
+// Chrome stops drawing a covered window, which would freeze the count, so keep it drawing.
+const browser = await puppeteer.launch({ executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe', headless: false,
+  args: ['--disable-features=CalculateNativeWinOcclusion', '--disable-backgrounding-occluded-windows', '--disable-renderer-backgrounding'] });
 
 const screens = {
   desktop: { width: 1440, height: 900, deviceScaleFactor: 1 },
