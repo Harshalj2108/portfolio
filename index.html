@@ -9,6 +9,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 70'%3E%3Ccircle cx='26' cy='22' r='13.5' fill='%2314110F'/%3E%3Cpath d='M14.5 15 13 0l11 9.5zM28 9.5 39 0l-1.500 15zM20 68C9 68 12 41 24 33c11-6 23 6 25 22 1 8 4 13-5 13z' fill='%2314110F'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/new-tegomin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/shippori-mincho-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/shippori-mincho-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 <script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('on')</script>
 <script src="scene.js" defer></script>
@@ -48,29 +49,29 @@
   <img class="gate" id="door-left" src="art/door-left.svg" alt="">
   <img class="gate" id="door-right" src="art/door-right.svg" alt="">
   <div class="gate" id="front">
-    <picture><source media="(max-width: 637px) and (orientation: portrait)" srcset="art/gate-narrow.webp"><img src="art/gate.webp" alt=""></picture>
+    <picture><source media="(max-width: 637px) and (orientation: portrait)" srcset="art/gate-narrow.webp"><img src="art/gate.webp" alt="" fetchpriority="high"></picture>
     <h1>Harshal Joshi</h1>
   </div>
   <img class="gate" id="stone-left" src="art/lantern.svg" alt="">
   <img class="gate" id="stone-right" src="art/lantern.svg" alt="">
 
-  <img class="room one" id="floor1" src="art/floor-plain.webp" alt="">
-  <img class="room one" id="ceiling1" src="art/ceiling.webp" alt="">
-  <img class="room one" id="back1" src="art/about-wall.webp" srcset="art/about-wall-lite.webp 1600w, art/about-wall.webp 2400w" sizes="(max-width: 899px) 100px, 2400px" alt="">
-  <img class="room one" id="left1" src="art/door-wall.webp" srcset="art/door-wall-lite.webp 1700w, art/door-wall.webp 2550w" sizes="(max-width: 899px) 100px, 2550px" alt="">
-  <img class="room one" id="right1" src="art/side.webp" srcset="art/side-lite.webp 1700w, art/side.webp 2550w" sizes="(max-width: 899px) 100px, 2550px" alt="">
-  <img class="room one" id="hanging1" src="art/hanging.svg" alt="">
-  <img class="room one" id="slide-near" src="art/slide-near.webp" alt="">
-  <img class="room one" id="slide-far" src="art/slide-far.webp" alt="">
+  <img fetchpriority="low" class="room one" id="floor1" src="art/floor-plain.webp" alt="">
+  <img fetchpriority="low" class="room one" id="ceiling1" src="art/ceiling.webp" alt="">
+  <img fetchpriority="low" class="room one" id="back1" src="art/about-wall.webp" srcset="art/about-wall-lite.webp 1600w, art/about-wall.webp 2400w" sizes="(max-width: 899px) 100px, 2400px" alt="">
+  <img fetchpriority="low" class="room one" id="left1" src="art/door-wall.webp" srcset="art/door-wall-lite.webp 1700w, art/door-wall.webp 2550w" sizes="(max-width: 899px) 100px, 2550px" alt="">
+  <img fetchpriority="low" class="room one" id="right1" src="art/side.webp" srcset="art/side-lite.webp 1700w, art/side.webp 2550w" sizes="(max-width: 899px) 100px, 2550px" alt="">
+  <img fetchpriority="low" class="room one" id="hanging1" src="art/hanging.svg" alt="">
+  <img fetchpriority="low" class="room one" id="slide-near" src="art/slide-near.webp" alt="">
+  <img fetchpriority="low" class="room one" id="slide-far" src="art/slide-far.webp" alt="">
 
   <section class="one tapestry" id="about">
-    <img src="art/tapestry-large.webp" alt="">
+    <img fetchpriority="low" src="art/tapestry-large.webp" alt="">
     <h2>About me</h2>
     <p>I’m Harshal, a third-year B.Tech student at IIT Jodhpur with a strong interest in software engineering, artificial intelligence, and data-driven systems. I enjoy building things from the ground up—from full-stack applications and AI-powered platforms to trading systems and developer tools.</p>
     <a href="https://github.com/Harshalj2108">See my GitHub</a>
   </section>
   <section class="one tapestry" id="education">
-    <img src="art/tapestry-small.webp" alt="">
+    <img fetchpriority="low" src="art/tapestry-small.webp" alt="">
     <h2>Education</h2>
     <p>B.Tech in Civil and Infrastructure Engineering</p>
     <p>Indian Institute of Technology, Jodhpur</p>
@@ -79,22 +80,22 @@
 
   <!-- The second room is the first room's layout turned to face the left wall's doorway. -->
   <div id="room2">
-  <img class="room" id="floor" src="art/floor.webp" alt="">
+  <img fetchpriority="low" class="room" id="floor" src="art/floor.webp" alt="">
   <div class="room" id="shadow"></div>
-  <img class="room" id="ceiling" src="art/ceiling.webp" alt="">
-  <img class="room" id="back" src="art/back.webp" srcset="art/back-lite.webp 1600w, art/back.webp 2400w" sizes="(max-width: 899px) 100px, 2400px" alt="">
-  <img class="room" id="left" src="art/side.webp" srcset="art/side-lite.webp 1700w, art/side.webp 2550w" sizes="(max-width: 899px) 100px, 2550px" alt="">
-  <img class="room" id="right" src="art/door-wall-right.webp" srcset="art/door-wall-right-lite.webp 1700w, art/door-wall-right.webp 2550w" sizes="(max-width: 899px) 100px, 2550px" alt="">
-  <img class="room" id="swing" src="art/swing-door.webp" alt="">
-  <img class="room" id="hanging" src="art/hanging.svg" alt="">
+  <img fetchpriority="low" class="room" id="ceiling" src="art/ceiling.webp" alt="">
+  <img fetchpriority="low" class="room" id="back" src="art/back.webp" srcset="art/back-lite.webp 1600w, art/back.webp 2400w" sizes="(max-width: 899px) 100px, 2400px" alt="">
+  <img fetchpriority="low" class="room" id="left" src="art/side.webp" srcset="art/side-lite.webp 1700w, art/side.webp 2550w" sizes="(max-width: 899px) 100px, 2550px" alt="">
+  <img fetchpriority="low" class="room" id="right" src="art/door-wall-right.webp" srcset="art/door-wall-right-lite.webp 1700w, art/door-wall-right.webp 2550w" sizes="(max-width: 899px) 100px, 2550px" alt="">
+  <img fetchpriority="low" class="room" id="swing" src="art/swing-door.webp" alt="">
+  <img fetchpriority="low" class="room" id="hanging" src="art/hanging.svg" alt="">
 
-  <img class="room" id="leg1" src="art/table-leg.svg" alt="">
-  <img class="room" id="leg2" src="art/table-leg.svg" alt="">
-  <img class="room" id="leg3" src="art/table-leg.svg" alt="">
-  <img class="room" id="leg4" src="art/table-leg.svg" alt="">
-  <img class="room" id="leg5" src="art/table-leg.svg" alt="">
-  <img class="room" id="leg6" src="art/table-leg.svg" alt="">
-  <img class="room" id="edge" src="art/table-edge.svg" alt="">
+  <img fetchpriority="low" class="room" id="leg1" src="art/table-leg.svg" alt="">
+  <img fetchpriority="low" class="room" id="leg2" src="art/table-leg.svg" alt="">
+  <img fetchpriority="low" class="room" id="leg3" src="art/table-leg.svg" alt="">
+  <img fetchpriority="low" class="room" id="leg4" src="art/table-leg.svg" alt="">
+  <img fetchpriority="low" class="room" id="leg5" src="art/table-leg.svg" alt="">
+  <img fetchpriority="low" class="room" id="leg6" src="art/table-leg.svg" alt="">
+  <img fetchpriority="low" class="room" id="edge" src="art/table-edge.svg" alt="">
 
   <main id="table" aria-label="Projects">
     <article class="page" tabindex="0" style="--left:4px;--top:60px;--r:-1.5deg;--z:1"><div class="sheet">
@@ -144,74 +145,74 @@
       <p class="made">C, SDL2</p>
       <a href="https://github.com/Harshalj2108/ICS">View the code</a>
     </div></article>
-    <img class="thing" src="art/inkstone.svg" alt="" style="left:436px;top:14px;rotate:7deg">
-    <img class="thing" src="art/seal.svg" alt="" style="left:1040px;top:34px">
-    <img class="thing" src="art/cup.svg" alt="" style="left:110px;top:1112px">
-    <img class="thing" src="art/brush.svg" alt="" style="left:660px;top:1090px;rotate:78deg">
+    <img fetchpriority="low" class="thing" src="art/inkstone.svg" alt="" style="left:436px;top:14px;rotate:7deg">
+    <img fetchpriority="low" class="thing" src="art/seal.svg" alt="" style="left:1040px;top:34px">
+    <img fetchpriority="low" class="thing" src="art/cup.svg" alt="" style="left:110px;top:1112px">
+    <img fetchpriority="low" class="thing" src="art/brush.svg" alt="" style="left:660px;top:1090px;rotate:78deg">
     <div id="dim"></div>
   </main>
   </div>
 
   <!-- The third room lines up with the world again: through the second room's right-hand door, facing the skills wall. -->
   <div id="room3">
-    <img class="room" id="floor3" src="art/floor-plain.webp" alt="">
-    <img class="room" id="ceiling3" src="art/ceiling.webp" alt="">
-    <img class="room" id="back3" src="art/skills-wall.webp" srcset="art/skills-wall-lite.webp 1600w, art/skills-wall.webp 2400w" sizes="(max-width: 899px) 100px, 2400px" alt="">
-    <img class="room" id="left3" src="art/skills-wall.webp" srcset="art/skills-wall-lite.webp 1600w, art/skills-wall.webp 2400w" sizes="(max-width: 899px) 100px, 2400px" alt="">
-    <img class="room" id="right3" src="art/side.webp" srcset="art/side-lite.webp 1700w, art/side.webp 2550w" sizes="(max-width: 899px) 100px, 2550px" alt="">
+    <img fetchpriority="low" class="room" id="floor3" src="art/floor-plain.webp" alt="">
+    <img fetchpriority="low" class="room" id="ceiling3" src="art/ceiling.webp" alt="">
+    <img fetchpriority="low" class="room" id="back3" src="art/skills-wall.webp" srcset="art/skills-wall-lite.webp 1600w, art/skills-wall.webp 2400w" sizes="(max-width: 899px) 100px, 2400px" alt="">
+    <img fetchpriority="low" class="room" id="left3" src="art/skills-wall.webp" srcset="art/skills-wall-lite.webp 1600w, art/skills-wall.webp 2400w" sizes="(max-width: 899px) 100px, 2400px" alt="">
+    <img fetchpriority="low" class="room" id="right3" src="art/side.webp" srcset="art/side-lite.webp 1700w, art/side.webp 2550w" sizes="(max-width: 899px) 100px, 2550px" alt="">
     <section id="skills">
       <h2>Skills</h2>
       <ul>
-        <li><img src="art/skills/javascript.svg" alt=""><span>JavaScript</span></li>
-        <li><img src="art/skills/typescript.svg" alt=""><span>TypeScript</span></li>
-        <li><img src="art/skills/python.svg" alt=""><span>Python</span></li>
-        <li><img src="art/skills/cplusplus.svg" alt=""><span>C/C++</span></li>
-        <li><img src="art/skills/rust.svg" alt=""><span>Rust</span></li>
-        <li><img src="art/skills/openjdk.svg" alt=""><span>Java</span></li>
-        <li><img src="art/skills/html5.svg" alt=""><span>HTML</span></li>
-        <li><img src="art/skills/css3.svg" alt=""><span>CSS</span></li>
-        <li><img src="art/skills/react.svg" alt=""><span>React</span></li>
-        <li><img src="art/skills/nextdotjs.svg" alt=""><span>Next.js</span></li>
-        <li><img src="art/skills/nodedotjs.svg" alt=""><span>Node.js</span></li>
-        <li><img src="art/skills/tailwindcss.svg" alt=""><span>Tailwind CSS</span></li>
-        <li><img src="art/skills/framer.svg" alt=""><span>Framer Motion</span></li>
-        <li><img src="art/skills/zod.svg" alt=""><span>Zod</span></li>
-        <li><img src="art/skills/jsonwebtokens.svg" alt=""><span>JWT</span></li>
-        <li><img src="art/skills/fastapi.svg" alt=""><span>FastAPI</span></li>
-        <li><img src="art/skills/flask.svg" alt=""><span>Flask</span></li>
-        <li><img src="art/skills/gunicorn.svg" alt=""><span>Gunicorn</span></li>
-        <li><img src="art/skills/firebase.svg" alt=""><span>Firebase</span></li>
-        <li><img src="art/skills/mongodb.svg" alt=""><span>MongoDB</span></li>
-        <li><img src="art/skills/pytorch.svg" alt=""><span>PyTorch</span></li>
-        <li><img src="art/skills/huggingface.svg" alt=""><span>Hugging Face</span></li>
-        <li><img src="art/skills/onnx.svg" alt=""><span>ONNX</span></li>
-        <li><img src="art/skills/opencv.svg" alt=""><span>OpenCV</span></li>
-        <li><img src="art/skills/numpy.svg" alt=""><span>NumPy</span></li>
-        <li><img src="art/skills/scipy.svg" alt=""><span>SciPy</span></li>
-        <li><img src="art/skills/pandas.svg" alt=""><span>Pandas</span></li>
-        <li><img src="art/skills/ollama.svg" alt=""><span>Ollama</span></li>
-        <li><img src="art/skills/googlegemini.svg" alt=""><span>Gemini</span></li>
-        <li><img src="art/skills/docker.svg" alt=""><span>Docker</span></li>
-        <li><img src="art/skills/git.svg" alt=""><span>Git</span></li>
-        <li><img src="art/skills/github.svg" alt=""><span>GitHub</span></li>
-        <li><img src="art/skills/githubactions.svg" alt=""><span>GitHub Actions</span></li>
-        <li><img src="art/skills/android.svg" alt=""><span>Android</span></li>
-        <li><img src="art/skills/gradle.svg" alt=""><span>Gradle</span></li>
-        <li><img src="art/skills/obsidian.svg" alt=""><span>Obsidian</span></li>
+        <li><img fetchpriority="low" src="art/skills/javascript.svg" alt=""><span>JavaScript</span></li>
+        <li><img fetchpriority="low" src="art/skills/typescript.svg" alt=""><span>TypeScript</span></li>
+        <li><img fetchpriority="low" src="art/skills/python.svg" alt=""><span>Python</span></li>
+        <li><img fetchpriority="low" src="art/skills/cplusplus.svg" alt=""><span>C/C++</span></li>
+        <li><img fetchpriority="low" src="art/skills/rust.svg" alt=""><span>Rust</span></li>
+        <li><img fetchpriority="low" src="art/skills/openjdk.svg" alt=""><span>Java</span></li>
+        <li><img fetchpriority="low" src="art/skills/html5.svg" alt=""><span>HTML</span></li>
+        <li><img fetchpriority="low" src="art/skills/css3.svg" alt=""><span>CSS</span></li>
+        <li><img fetchpriority="low" src="art/skills/react.svg" alt=""><span>React</span></li>
+        <li><img fetchpriority="low" src="art/skills/nextdotjs.svg" alt=""><span>Next.js</span></li>
+        <li><img fetchpriority="low" src="art/skills/nodedotjs.svg" alt=""><span>Node.js</span></li>
+        <li><img fetchpriority="low" src="art/skills/tailwindcss.svg" alt=""><span>Tailwind CSS</span></li>
+        <li><img fetchpriority="low" src="art/skills/framer.svg" alt=""><span>Framer Motion</span></li>
+        <li><img fetchpriority="low" src="art/skills/zod.svg" alt=""><span>Zod</span></li>
+        <li><img fetchpriority="low" src="art/skills/jsonwebtokens.svg" alt=""><span>JWT</span></li>
+        <li><img fetchpriority="low" src="art/skills/fastapi.svg" alt=""><span>FastAPI</span></li>
+        <li><img fetchpriority="low" src="art/skills/flask.svg" alt=""><span>Flask</span></li>
+        <li><img fetchpriority="low" src="art/skills/gunicorn.svg" alt=""><span>Gunicorn</span></li>
+        <li><img fetchpriority="low" src="art/skills/firebase.svg" alt=""><span>Firebase</span></li>
+        <li><img fetchpriority="low" src="art/skills/mongodb.svg" alt=""><span>MongoDB</span></li>
+        <li><img fetchpriority="low" src="art/skills/pytorch.svg" alt=""><span>PyTorch</span></li>
+        <li><img fetchpriority="low" src="art/skills/huggingface.svg" alt=""><span>Hugging Face</span></li>
+        <li><img fetchpriority="low" src="art/skills/onnx.svg" alt=""><span>ONNX</span></li>
+        <li><img fetchpriority="low" src="art/skills/opencv.svg" alt=""><span>OpenCV</span></li>
+        <li><img fetchpriority="low" src="art/skills/numpy.svg" alt=""><span>NumPy</span></li>
+        <li><img fetchpriority="low" src="art/skills/scipy.svg" alt=""><span>SciPy</span></li>
+        <li><img fetchpriority="low" src="art/skills/pandas.svg" alt=""><span>Pandas</span></li>
+        <li><img fetchpriority="low" src="art/skills/ollama.svg" alt=""><span>Ollama</span></li>
+        <li><img fetchpriority="low" src="art/skills/googlegemini.svg" alt=""><span>Gemini</span></li>
+        <li><img fetchpriority="low" src="art/skills/docker.svg" alt=""><span>Docker</span></li>
+        <li><img fetchpriority="low" src="art/skills/git.svg" alt=""><span>Git</span></li>
+        <li><img fetchpriority="low" src="art/skills/github.svg" alt=""><span>GitHub</span></li>
+        <li><img fetchpriority="low" src="art/skills/githubactions.svg" alt=""><span>GitHub Actions</span></li>
+        <li><img fetchpriority="low" src="art/skills/android.svg" alt=""><span>Android</span></li>
+        <li><img fetchpriority="low" src="art/skills/gradle.svg" alt=""><span>Gradle</span></li>
+        <li><img fetchpriority="low" src="art/skills/obsidian.svg" alt=""><span>Obsidian</span></li>
       </ul>
     </section>
     <!-- On the third room's left wall, between the skills and the ceiling. -->
     <section id="profiles">
       <h2>Profiles</h2>
       <ul>
-        <li><a class="profile" href="https://leetcode.com/u/harshal2108"><img src="art/skills/leetcode.svg" alt=""><strong>LeetCode</strong><span>harshal2108</span></a></li>
-        <li><a class="profile" href="https://github.com/Harshalj2108"><img src="art/skills/github.svg" alt=""><strong>GitHub</strong><span>Harshalj2108</span></a></li>
-        <li><a class="profile" href="https://codeforces.com/profile/harshal2108"><img src="art/skills/codeforces.svg" alt=""><strong>Codeforces</strong><span>harshal2108</span></a></li>
+        <li><a class="profile" href="https://leetcode.com/u/harshal2108"><img fetchpriority="low" src="art/skills/leetcode.svg" alt=""><strong>LeetCode</strong><span>harshal2108</span></a></li>
+        <li><a class="profile" href="https://github.com/Harshalj2108"><img fetchpriority="low" src="art/skills/github.svg" alt=""><strong>GitHub</strong><span>Harshalj2108</span></a></li>
+        <li><a class="profile" href="https://codeforces.com/profile/harshal2108"><img fetchpriority="low" src="art/skills/codeforces.svg" alt=""><strong>Codeforces</strong><span>harshal2108</span></a></li>
       </ul>
     </section>
     <!-- Painted on the ceiling. The camera ends here, looking straight up. -->
     <section class="tapestry" id="contact">
-      <picture><source media="(max-width: 899px)" srcset="art/ceiling-tall.webp"><img src="art/ceiling-wide.webp" alt=""></picture>
+      <picture><source media="(max-width: 899px)" srcset="art/ceiling-tall.webp"><img fetchpriority="low" src="art/ceiling-wide.webp" alt=""></picture>
       <h2>Contact</h2>
       <p><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=harshalj.2108@gmail.com" target="_blank" rel="noopener">harshalj.2108@gmail.com</a></p>
     </section>

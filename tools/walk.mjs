@@ -110,6 +110,36 @@ for (const [name, viewport] of Object.entries(screens)) {
   await page.close();
 }
 
+// On a slow connection the gate shows before the rooms have loaded. The doors stay shut until they have,
+// and a floor plan jump made meanwhile waits under its cover, then lands.
+{
+  const page = await browser.newPage();
+  await page.setViewport(screens.phone);
+  // The earlier pages filled the cache, which would make every room ready at once.
+  await page.setCacheEnabled(false);
+  await page.emulateNetworkConditions(puppeteer.PredefinedNetworkConditions['Slow 4G']);
+  await page.goto(url, { waitUntil: 'domcontentloaded' });
+  await page.waitForFunction(() => document.documentElement.classList.contains('ready'), { timeout: 90000 });
+  const has = c => page.evaluate(c => document.documentElement.classList.contains(c), c);
+  assert.equal(await has('rooms'), false, 'slow: the gate waited for every room');
+  if (shots) await page.screenshot({ path: `${shots}/slow-gate.png` });
+  const doors = () => page.evaluate(() => document.querySelector('#door-left').style.transform);
+  const shut = await doors();
+  await page.evaluate(() => scrollTo(0, 2000));
+  await wait(400);
+  assert.equal(await has('rooms'), false, 'slow: the rooms loaded too fast to test the doors');
+  assert.equal(await doors(), shut, 'slow: the doors opened before the rooms were ready');
+  await page.click('#plan-button');
+  await wait(120);
+  await page.click('#plan a[data-at="skills"]');
+  await page.waitForFunction(() => document.documentElement.classList.contains('rooms'), { timeout: 90000 });
+  await wait(1700);
+  assert.equal(await page.evaluate(() => document.querySelector('#plan a[aria-current]')?.textContent), 'Skills', 'slow: the floor plan jump didn\'t land');
+  assert.equal(await has('jumping'), false, 'slow: the view stayed covered');
+  await page.close();
+  console.log('ok: slow connection');
+}
+
 // The keyboard can reach the floor plan first, walk its stops in route order, and leave with Escape.
 {
   const page = await browser.newPage();
