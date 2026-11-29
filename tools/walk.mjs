@@ -136,6 +136,16 @@ for (const [name, viewport] of Object.entries(screens)) {
   await wait(1700);
   assert.equal(await page.evaluate(() => document.querySelector('#plan a[aria-current]')?.textContent), 'Skills', 'slow: the floor plan jump didn\'t land');
   assert.equal(await has('jumping'), false, 'slow: the view stayed covered');
+  // Reloading there opens where the visitor was, rather than at the gate and then flying through every room.
+  // The rooms' art is held back on the reload, as a cold cache on a slow line would.
+  const cdp = await page.createCDPSession();
+  await cdp.send('Network.clearBrowserCache');
+  await cdp.send('Memory.simulatePressureNotification', { level: 'critical' });
+  await page.setRequestInterception(true);
+  page.on('request', r => /\/art\/(?!gate|door-|lantern)/.test(r.url()) ? setTimeout(() => r.continue(), 3000) : r.continue());
+  await page.reload({ waitUntil: 'domcontentloaded' });
+  await page.waitForFunction(() => document.documentElement.classList.contains('ready'), { timeout: 90000 });
+  assert.equal(await page.evaluate(() => document.querySelector('#plan a[aria-current]')?.textContent), 'Skills', 'slow: a reload opened somewhere else');
   await page.close();
   console.log('ok: slow connection');
 }
