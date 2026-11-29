@@ -15,6 +15,8 @@ const screens = {
   phone: { width: 390, height: 844, deviceScaleFactor: 3, isMobile: true, hasTouch: true },
   landscape: { width: 844, height: 390, deviceScaleFactor: 3, isMobile: true, hasTouch: true },
   small: { width: 320, height: 568, deviceScaleFactor: 2, isMobile: true, hasTouch: true },
+  // Nearly square, the widest view of the gate that still gets the cropped gate image.
+  square: { width: 600, height: 620, deviceScaleFactor: 2, isMobile: true, hasTouch: true },
 };
 
 for (const [name, viewport] of Object.entries(screens)) {
@@ -28,6 +30,9 @@ for (const [name, viewport] of Object.entries(screens)) {
   const shot = async label => { if (shots) await page.screenshot({ path: `${shots}/${name}-${label}.png` }); };
   const scrollAtRest = async y => { await page.evaluate(y => scrollTo(0, y), y); await wait(1100); };
   await shot('gate');
+  // A narrow portrait screen only ever sees the middle of the gate, so it downloads just that part.
+  const gates = await page.evaluate(() => performance.getEntriesByType('resource').map(e => e.name.split('/').pop()).filter(n => n.startsWith('gate')));
+  assert.deepEqual(gates, [viewport.width <= 637 && viewport.height >= viewport.width ? 'gate-narrow.webp' : 'gate.webp'], `${name}: downloaded ${gates}`);
 
   // Every floor plan stop lands at rest with its link marked as the current one.
   // A wide screen shows Education beside About, so it has no stop of its own there.
