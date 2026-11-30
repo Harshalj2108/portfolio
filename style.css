@@ -28,6 +28,8 @@ a:hover { color: var(--ink); text-decoration-thickness: 3px; }
 .tapestry p { margin: 0 0 .7rem; text-wrap: pretty; }
 #front { position: relative; height: 62vh; overflow: hidden; border-bottom: 6px solid var(--ink); }
 #front img { position: absolute; left: 50%; top: 0; width: 1700px; max-width: none; margin-left: -850px; }
+/* gate-narrow.webp is the middle 1200 of the 3200 gate, so it keeps the same 1700/3200 scale. */
+@media (max-width: 637px) and (orientation: portrait) { #front img { width: 637.5px; margin-left: -318.75px; } }
 h1 { position: absolute; left: 50%; top: 124px; width: 160px; height: 50px; margin: 0 0 0 -80px; display: grid; place-items: center; color: var(--off); font: 400 1.15rem/1 "New Tegomin", serif; white-space: nowrap; }
 #table { position: relative; width: min(1320px, 100vw - 16px); margin: 2rem auto; }
 
@@ -65,7 +67,8 @@ h2 { margin: 0 0 .5rem; font: 400 clamp(1.5rem, 2.5vw, 2.1rem)/1.15 "New Tegomin
 .on #room3 { transform: translate3d(-1800px, 0, -1650px); }
 .on #table { display: grid; }
 .on #front { overflow: visible; border: 0; width: 3200px; height: 1700px; transform: translate3d(-1600px, -950px, 0); }
-.on #front img { position: static; margin: 0; width: 3200px; height: 1700px; }
+/* No scaling, so gate-narrow.webp draws at 1:1 in the middle of the plane, exactly where that part of gate.webp would be. */
+.on #front img { position: static; margin: 0; width: 3200px; height: 1700px; object-fit: none; }
 .on h1 { left: 1450px; top: 234px; width: 300px; height: 94px; margin: 0; font-size: 2.25rem; text-shadow: 2px 2px 0 var(--ink); }
 
 .on #door-left { width: 620px; height: 1220px; }

@@ -173,7 +173,7 @@ else {
   let gateShown = true, oneShown = true, roomShown = true, twoShown = true, threeShown = true, sharp = false;
   const show = (els, on) => { for (const el of els) el.style.visibility = on ? '' : 'hidden'; };
 
-  let dirty = true, smooth = scrollY, lastFrame = performance.now(), tick = 0;
+  let dirty = true, smooth = scrollY, lastFrame = performance.now(), tick = 0, roomsReady = false;
   const cam = [0, 0, 0, 0, 0];
 
   function draw() {
@@ -232,8 +232,9 @@ else {
   function frame(now) {
     const dt = Math.min((now - lastFrame) / 1000, .05), t = now / 1000;
     lastFrame = now;
-    // Frame-rate independent damping: a notched wheel glides rather than jumps.
-    const y = scrollY, gap = y - smooth;
+    // Frame-rate independent damping: a notched wheel glides rather than jumps. Until the rooms are ready the camera
+    // holds at the gate, then glides to wherever the page has been scrolled.
+    const y = roomsReady ? scrollY : 0, gap = y - smooth;
     if (Math.abs(gap) > .04) { smooth += gap * (1 - Math.exp(-dt * 7)); dirty = true; }
     else if (gap) { smooth = y; dirty = true; }
     if (canHover && pointer.x > -9000) {
@@ -286,6 +287,7 @@ else {
     $('plan').hidePopover?.();
     document.documentElement.classList.add('jumping');
     setTimeout(async () => {
+      await rooms;
       const y = Math.ceil((T[stop.dataset.at] ?? T.read) * sceneScroll);
       scrollTo(0, y);
       smooth = y;
@@ -305,21 +307,24 @@ else {
   place('hanging1', 'translate3d(520px, -800px, -560px)');
   place('hanging', 'translate3d(-560px, -800px, -760px)');
   smooth = scrollY;
-  // The browser uploads each image the first time it comes into view, which would stutter mid-camera-move.
-  // So the camera visits every position once behind a brief cover, and the walk itself has nothing left to load.
-  async function warm() {
-    measure();
-    const nextFrame = () => new Promise(requestAnimationFrame);
-    for (const at of [T.doors * .5, T.through, T.read, (T.readEnd + T.turned) / 2, T.turned, T.slid, T.passed, T.inside, T.rise, T.table, T.upright, (T.upright + T.facing) / 2, T.facing, T.swung, T.passed2, T.skills, (T.skillsEnd + T.profiles) / 2, T.profiles, (T.profilesEnd + 1) / 2, 1]) {
-      smooth = at * sceneScroll;
-      draw();
-      await nextFrame(); await nextFrame(); await nextFrame();
-    }
-    smooth = scrollY;
+  // The cover lifts as soon as the gate can be drawn. The rest keeps loading behind the shut doors, which open once
+  // every image is decoded. Measured with tools/frames.mjs, first sight of a decoded room no longer stutters,
+  // so the camera no longer visits every position behind the cover first.
+  const decoded = imgs => Promise.all(imgs.map(i => i.decode().catch(() => {})));
+  const gateImgs = [...document.querySelectorAll('img.gate, #front img')];
+  const rooms = decoded([...document.images].filter(i => !gateImgs.includes(i))).then(() => {
+    roomsReady = true;
     dirty = true;
+    document.documentElement.classList.add('rooms');
+  });
+  // A reload part-way along the route starts there, so it waits for the rooms rather than flying past them.
+  Promise.all([decoded(gateImgs), document.fonts.ready, scrollY > 2 && rooms]).then(async () => {
+    measure();
+    smooth = roomsReady ? scrollY : 0;
+    draw();
+    for (let i = 0; i < 3; i++) await new Promise(requestAnimationFrame);
     document.documentElement.classList.add('ready');
     lastFrame = performance.now();
     requestAnimationFrame(frame);
-  }
-  Promise.all([...document.images].map(i => i.decode().catch(() => {})).concat(document.fonts.ready)).then(warm);
+  });
 }

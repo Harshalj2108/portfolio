@@ -15,6 +15,8 @@ const screens = {
   phone: { width: 390, height: 844, deviceScaleFactor: 3, isMobile: true, hasTouch: true },
   landscape: { width: 844, height: 390, deviceScaleFactor: 3, isMobile: true, hasTouch: true },
   small: { width: 320, height: 568, deviceScaleFactor: 2, isMobile: true, hasTouch: true },
+  // Nearly square, the widest view of the gate that still gets the cropped gate image.
+  square: { width: 600, height: 620, deviceScaleFactor: 2, isMobile: true, hasTouch: true },
 };
 
 for (const [name, viewport] of Object.entries(screens)) {
@@ -28,6 +30,9 @@ for (const [name, viewport] of Object.entries(screens)) {
   const shot = async label => { if (shots) await page.screenshot({ path: `${shots}/${name}-${label}.png` }); };
   const scrollAtRest = async y => { await page.evaluate(y => scrollTo(0, y), y); await wait(1100); };
   await shot('gate');
+  // A narrow portrait screen only ever sees the middle of the gate, so it downloads just that part.
+  const gates = await page.evaluate(() => performance.getEntriesByType('resource').map(e => e.name.split('/').pop()).filter(n => n.startsWith('gate')));
+  assert.deepEqual(gates, [viewport.width <= 637 && viewport.height >= viewport.width ? 'gate-narrow.webp' : 'gate.webp'], `${name}: downloaded ${gates}`);
 
   // Every floor plan stop lands at rest with its link marked as the current one.
   // A wide screen shows Education beside About, so it has no stop of its own there.
@@ -103,6 +108,46 @@ for (const [name, viewport] of Object.entries(screens)) {
   assert.deepEqual(errors, [], `${name}: page errors`);
   console.log(`ok: ${name}`);
   await page.close();
+}
+
+// On a slow connection the gate shows before the rooms have loaded. The doors stay shut until they have,
+// and a floor plan jump made meanwhile waits under its cover, then lands.
+{
+  const page = await browser.newPage();
+  await page.setViewport(screens.phone);
+  // The earlier pages filled the cache, which would make every room ready at once.
+  await page.setCacheEnabled(false);
+  await page.emulateNetworkConditions(puppeteer.PredefinedNetworkConditions['Slow 4G']);
+  await page.goto(url, { waitUntil: 'domcontentloaded' });
+  await page.waitForFunction(() => document.documentElement.classList.contains('ready'), { timeout: 90000 });
+  const has = c => page.evaluate(c => document.documentElement.classList.contains(c), c);
+  assert.equal(await has('rooms'), false, 'slow: the gate waited for every room');
+  if (shots) await page.screenshot({ path: `${shots}/slow-gate.png` });
+  const doors = () => page.evaluate(() => document.querySelector('#door-left').style.transform);
+  const shut = await doors();
+  await page.evaluate(() => scrollTo(0, 2000));
+  await wait(400);
+  assert.equal(await has('rooms'), false, 'slow: the rooms loaded too fast to test the doors');
+  assert.equal(await doors(), shut, 'slow: the doors opened before the rooms were ready');
+  await page.click('#plan-button');
+  await wait(120);
+  await page.click('#plan a[data-at="skills"]');
+  await page.waitForFunction(() => document.documentElement.classList.contains('rooms'), { timeout: 90000 });
+  await wait(1700);
+  assert.equal(await page.evaluate(() => document.querySelector('#plan a[aria-current]')?.textContent), 'Skills', 'slow: the floor plan jump didn\'t land');
+  assert.equal(await has('jumping'), false, 'slow: the view stayed covered');
+  // Reloading there opens where the visitor was, rather than at the gate and then flying through every room.
+  // The rooms' art is held back on the reload, as a cold cache on a slow line would.
+  const cdp = await page.createCDPSession();
+  await cdp.send('Network.clearBrowserCache');
+  await cdp.send('Memory.simulatePressureNotification', { level: 'critical' });
+  await page.setRequestInterception(true);
+  page.on('request', r => /\/art\/(?!gate|door-|lantern)/.test(r.url()) ? setTimeout(() => r.continue(), 3000) : r.continue());
+  await page.reload({ waitUntil: 'domcontentloaded' });
+  await page.waitForFunction(() => document.documentElement.classList.contains('ready'), { timeout: 90000 });
+  assert.equal(await page.evaluate(() => document.querySelector('#plan a[aria-current]')?.textContent), 'Skills', 'slow: a reload opened somewhere else');
+  await page.close();
+  console.log('ok: slow connection');
 }
 
 // The keyboard can reach the floor plan first, walk its stops in route order, and leave with Escape.
